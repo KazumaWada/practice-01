@@ -23,7 +23,7 @@ CREATE TABLE order_details (
 CREATE TABLE daily_sales_summary (
     summary_date DATE NOT NULL,
     product_id INTEGER NOT NULL,
-    total_quantity_sold INTEGER NOT NULL,
+    total_quantity_sold INTEGER NOT NULL,   
     total_sales_amount INTEGER NOT NULL,
     PRIMARY KEY (summary_date, product_id)
 );
