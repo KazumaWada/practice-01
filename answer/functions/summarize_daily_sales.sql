@@ -21,6 +21,11 @@ JOIN products ON order_details.product_id = products.product_id
 WHERE orders.order_datetime::DATE = target_date
 GROUP BY products.product_id;
 
+-- pgSQLに何も影響がなかったらfalseを返す
+IF NOT FOUND THEN
+    RAISE NOTICE '%の売り上げデータはありません', target_date;
+END IF;
+
 END;
 $$ ;
 

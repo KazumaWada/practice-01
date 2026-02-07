@@ -1,7 +1,8 @@
 #!/bin/bash
 # DBリセットスクリプト: 全テーブルtruncate & 初期データ再投入
 # ホスト側から実行し、docker-composeで起動したコンテナに接続します。
-set -e
+# set -e
+set -o pipefail
 
 # コンテナ名・DB情報
 CONTAINER=sql-batch-practice-db
@@ -17,6 +18,6 @@ for t in $TABLES; do
 done
 
 # 初期データ再投入
-cat /docker-entrypoint-initdb.d/02_master_data.sql | docker exec -i $CONTAINER psql -U $DB_USER -d $DB_NAME
-
+#cat /docker-entrypoint-initdb.d/02_master_data.sql | docker exec -i $CONTAINER psql -U $DB_USER -d $DB_NAME
+docker exec -i $CONTAINER psql -U $DB_USER -d $DB_NAME -f /docker-entrypoint-initdb.d/02_master_data.sql
 echo "DBリセット完了"
